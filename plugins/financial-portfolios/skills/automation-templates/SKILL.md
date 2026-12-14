@@ -1,6 +1,6 @@
 ---
 name: automation-templates
-description: "Predefined, read-only recurring tasks for Financial Portfolios AI (weekly digest, publication alert, drift watch, holdings news, earnings week, monthly performance, research digest, monthly report). Use when the user wants to automate, schedule or be kept posted about their model portfolios."
+description: "Predefined, read-only recurring tasks for Financial Portfolios AI (weekly digest, publication alert, holdings news, earnings week, monthly performance, research digest, monthly report). Use when the user wants to automate, schedule or be kept posted about their model portfolios."
 ---
 
 <!-- Generated from automations/templates.yaml by scripts/build.py. Do not edit. -->
@@ -13,8 +13,7 @@ a scheduled run never prepares, stages or places an order, whatever the user ask
 | Template | What | Cadence | Needs |
 |---|---|---|---|
 | `weekly-digest` | Weekly portfolio digest | Every Monday at 08:00 | Financial Portfolios AI only |
-| `rebalance-alert` | New publication alert | Every weekday at 07:00 | Financial Portfolios AI only |
-| `drift-watch` | Drift watch | Every Friday at 16:30 | Financial Portfolios AI + a brokerage or aggregator connector (e.g. SnapTrade, IBKR), read-only |
+| `publication-alert` | New publication alert | Every weekday at 07:00 | Financial Portfolios AI only |
 | `holdings-news` | Holdings news | Every weekday at 07:30 | Financial Portfolios AI + a news or market-data connector |
 | `earnings-week` | Earnings this week | Every Sunday at 18:00 | Financial Portfolios AI + a market-data connector with an earnings calendar |
 | `monthly-performance` | Monthly performance note | First day of each month at 09:00 | Financial Portfolios AI only |
@@ -43,7 +42,7 @@ last 7 days: additions, removals, the three largest weight changes and turnover.
 portfolio with no changes. If nothing changed anywhere, reply with one sentence.
 ```
 
-### rebalance-alert
+### publication-alert
 
 Cadence: Every weekday at 07:00
 
@@ -51,17 +50,6 @@ Cadence: Every weekday at 07:00
 Using Financial Portfolios AI, check whether any portfolio I subscribe to has published a new
 allocation in the last 24 hours. If so, list what was added, removed, raised and cut. If not,
 reply "No new publications."
-```
-
-### drift-watch
-
-Cadence: Every Friday at 16:30
-
-```
-Read my positions from my brokerage connector (read-only) and compare them with the Financial
-Portfolios AI model portfolio [your portfolio, e.g. AQA_BALANCED]. Report only holdings whose weight differs from the
-model by more than 2 percentage points, plus names held in only one of the two. Do not prepare
-or place any orders. If nothing exceeds the threshold, reply with one sentence.
 ```
 
 ### holdings-news
@@ -121,8 +109,8 @@ files and end with "Not investment advice."
 - A portfolio with `delayed: true` is the public book, about 45 days old: give its `as_of` date
   and never present it as current.
 - Performance comes from `get_portfolio_performance` / `get_portfolio_metrics`; include their
-  `disclaimer` in full and unaltered. If the user supplies their own prices and asks for a
-  recalculation, you may work it out from the `get_portfolio_history` weights, held forward between
-  snapshots, but label it as the user's own hypothetical calculation from their data - never the
-  publisher's figure - and say it may differ from the website.
-- Attribute anything taken from another connector (news, prices, positions) to that connector.
+  `disclaimer` in full and unaltered. Do not compute performance of your own, from any prices,
+  including ones the user supplies.
+- Attribute anything taken from another connector (news, prices) to that connector.
+- Never ask for, read or compare the user's own holdings or brokerage account, and never work out
+  buy or sell amounts, order tickets or orders.

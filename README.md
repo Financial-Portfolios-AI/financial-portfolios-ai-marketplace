@@ -2,16 +2,12 @@
 
 Plugins, skills and extensions that connect your AI assistant to your
 [Financial Portfolios AI](https://financial-portfolios.ai) model portfolios over
-[MCP](https://modelcontextprotocol.io): explore holdings, see performance, check drift, and prepare
-broker orders — all with your data, scoped to your subscription.
+[MCP](https://modelcontextprotocol.io): explore holdings, see performance, follow changes and read
+research — all scoped to your subscription.
 
 > Informational & educational only. Everything here surfaces the **published model** portfolios
-> (delayed / simulated) and helps you *prepare* actions. It is **not investment advice**, and nothing
-> here places a trade: **it proposes → you confirm → you place**.
-
-> **Preview.** Everything below points at the **dev** deployment,
-> `https://dev.financial-portfolios.ai/mcp`, because `https://financial-portfolios.ai/mcp` returns
-> `404` today. See [Which deployment these point at](#which-deployment-these-point-at).
+> (delayed / simulated). It is **not investment advice**. Everything is read-only: nothing here reads
+> your holdings, prepares orders or places a trade.
 
 ## Pick your assistant
 
@@ -29,17 +25,19 @@ broker orders — all with your data, scoped to your subscription.
 ```bash
 /plugin marketplace add Financial-Portfolios-AI/financial-portfolios-ai-marketplace
 /plugin install financial-portfolios
-/plugin install financial-portfolios-broker   # optional: only if you want order tickets
 ```
 
 | Plugin | Purpose |
 |---|---|
-| **Financial Portfolios** (`financial-portfolios`) | Bundles the MCP connection. Commands `start`, `report`, `portfolio`, `performance`, `breadth`, `drift`, `rebalance`, `digest`, `schedule`, `holdings-news` and `company`; the `portfolio-analysis`, `portfolio-visualization`, `market-context`, `connect-your-stack` and `automation-templates` skills; a read-only `portfolio-analyst` subagent. |
-| **Financial Portfolios Broker** (`financial-portfolios-broker`) | `to-orders` command + `broker-order-prep` skill: turn a rebalance into reviewable order tickets for a brokerage MCP (IBKR, Robinhood, Alpaca, …). A separate, opt-in install because it is the only plugin that prepares orders. |
+| **Financial Portfolios** (`financial-portfolios`) | Bundles the MCP connection. Commands `start`, `report`, `portfolio`, `performance`, `breadth`, `digest`, `schedule`, `holdings-news` and `company`; the `portfolio-analysis`, `portfolio-visualization`, `market-context`, `connect-your-stack` and `automation-templates` skills; a read-only `portfolio-analyst` subagent. |
 
-> **Renamed.** The `fpai-portfolio`, `fpai-research` and `fpai-broker` plugins are now
-> `financial-portfolios` (portfolio and research merged) and `financial-portfolios-broker`. If you
-> installed the old ones, `/plugin uninstall` each `fpai-*` plugin and install the new names. Set
+> **Removed in 0.5.0.** The `financial-portfolios-broker` plugin and the drift and align journeys
+> (and the drift-watch template) are gone. If you installed them, `/plugin uninstall
+> financial-portfolios-broker` and delete the `portfolio-drift` and `portfolio-align` skills and any
+> scheduled drift task.
+
+> **Renamed.** The `fpai-portfolio` and `fpai-research` plugins are now `financial-portfolios`.
+> If you installed any `fpai-*` plugin, `/plugin uninstall` it and install the new name. Set
 > `FINANCIAL_PORTFOLIOS_API_TOKEN` instead of `FPAI_API_TOKEN` (the same token variable as the
 > Gemini extension) and `FINANCIAL_PORTFOLIOS_MCP_URL` instead of `FPAI_MCP_URL`. The claude.ai
 > skills are renamed too (`fpai-start` → `portfolio-start`, …): remove the old ones and upload the
@@ -52,7 +50,7 @@ commands answer in text.
 ### claude.ai and Claude Desktop
 
 1. Add the connector: Settings → Connectors → Add custom connector, URL
-   `https://dev.financial-portfolios.ai/mcp`. Sign-in is OAuth, so there is no key to paste.
+   `https://financial-portfolios.ai/mcp`. Sign-in is OAuth, so there is no key to paste.
 2. Add the skills: Settings → Capabilities → Skills → Upload skill, one zip from [`dist/`](dist)
    at a time.
 
@@ -63,9 +61,9 @@ render here.
 
 ### ChatGPT
 
-Add `https://dev.financial-portfolios.ai/mcp` as a custom connector (developer mode) and sign in
-with OAuth. Ask for a journey in words ("show my portfolio", "how far has my account drifted").
-A ChatGPT package of the skills will follow once production serves `/mcp`.
+Add `https://financial-portfolios.ai/mcp` as a custom connector (developer mode) and sign in
+with OAuth. Ask for a journey in words ("show the balanced portfolio", "what changed this month").
+A ChatGPT package of the skills will follow.
 
 ### Gemini CLI
 
@@ -76,7 +74,7 @@ gemini extensions config financial-portfolios-ai
 
 The second command prompts for your personal API token (`aqat_v1_…`), which Gemini stores in the
 extension's `.env` and the system keychain — it is never written into the manifest. The journeys
-are commands: `/financial-portfolios:start`, `/financial-portfolios:drift`, and so on
+are commands: `/financial-portfolios:start`, `/financial-portfolios:breadth`, and so on
 ([`commands/financial-portfolios`](commands/financial-portfolios)).
 
 > **Antigravity CLI.** Since 18 June 2026 Gemini CLI serves only enterprise, Google Cloud and paid
@@ -90,9 +88,9 @@ JSON. [`GEMINI.md`](GEMINI.md) is loaded as the extension's context.
 
 ### Cursor and VS Code
 
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=fpai&config=eyJ1cmwiOiJodHRwczovL2Rldi5maW5hbmNpYWwtcG9ydGZvbGlvcy5haS9tY3AifQ%3D%3D)
-[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_MCP_server-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fpai&config=%7B%22name%22%3A%22financial-portfolios-ai%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//dev.financial-portfolios.ai/mcp%22%7D)
-[![Add to VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Add_MCP_server-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fpai&config=%7B%22name%22%3A%22financial-portfolios-ai%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//dev.financial-portfolios.ai/mcp%22%7D&quality=insiders)
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=fpai&config=eyJ1cmwiOiJodHRwczovL2ZpbmFuY2lhbC1wb3J0Zm9saW9zLmFpL21jcCJ9)
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_MCP_server-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fpai&config=%7B%22name%22%3A%22financial-portfolios-ai%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//financial-portfolios.ai/mcp%22%7D)
+[![Add to VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Add_MCP_server-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fpai&config=%7B%22name%22%3A%22financial-portfolios-ai%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//financial-portfolios.ai/mcp%22%7D&quality=insiders)
 
 These add the connector; the journeys are available as the server's MCP prompts.
 
@@ -101,7 +99,7 @@ These add the connector; the journeys are available as the server's MCP prompts.
 Windsurf, Zed, LM Studio, Codex and anything else that speaks MCP: add the server URL by hand.
 
 ```
-https://dev.financial-portfolios.ai/mcp
+https://financial-portfolios.ai/mcp
 ```
 
 Command-line clients that cannot run the OAuth sign-in send a personal token in an `X-API-Key`
@@ -109,7 +107,7 @@ header instead. Agents that read [`AGENTS.md`](AGENTS.md) get the journeys and r
 
 ## The journeys
 
-Nine journeys, with the same names everywhere. **report** builds a slide deck, PDF, Word
+Seven journeys, with the same names everywhere. **report** builds a slide deck, PDF, Word
 document, spreadsheet or CSV with the assistant's own document tools where it has them:
 
 <!-- journeys:start (generated by scripts/build.py from automations/templates.yaml) -->
@@ -120,8 +118,6 @@ document, spreadsheet or CSV with the assistant's own document tools where it ha
 | **performance** | `portfolio_performance` | `/financial-portfolios:performance` | `portfolio-performance` | `/financial-portfolios:performance` | — |
 | **holdings-news** | `market_research_digest` | `/financial-portfolios:holdings-news` | `holdings-news` | `/financial-portfolios:holdings-news` | — |
 | **breadth** | `most_held_stocks` | `/financial-portfolios:breadth` | `portfolio-breadth` | `/financial-portfolios:breadth` | `open_breadth_board` |
-| **drift** | `drift_check` | `/financial-portfolios:drift` | `portfolio-drift` | `/financial-portfolios:drift` | — |
-| **align** | `rebalance_advisor` | `/financial-portfolios:rebalance, then /financial-portfolios-broker:to-orders` | `portfolio-align` | `/financial-portfolios:align` | `open_rebalance_studio` |
 | **report** | `portfolio_report` | `/financial-portfolios:report` | `portfolio-report` | `/financial-portfolios:report` | — |
 | **keep-me-posted** | `portfolio_digest` | `/financial-portfolios:schedule (or /financial-portfolios:digest once)` | `portfolio-automations` | `/financial-portfolios:keep-me-posted` | — |
 <!-- journeys:end -->
@@ -129,36 +125,31 @@ document, spreadsheet or CSV with the assistant's own document tools where it ha
 ### The stack these assume
 
 We publish the **model portfolios** and nothing else: no market data, no news, no brokerage access.
-Those come from connectors you add, and the assistant joins them.
+Market data and news come from connectors you add, and the assistant joins them.
 
 | Layer | Gives you | Examples |
 |---|---|---|
 | Financial Portfolios AI | Holdings, weights, sector mix, concentration, changes, published performance, research | — |
 | Market data & news | What a company is, recent news, filings, fundamentals | EODHD, Alpha Vantage, Finnhub |
-| Brokerage / aggregator | Your own positions and balances | SnapTrade, Truthifi, IBKR |
 
-**portfolio** needs only the first. **holdings-news** needs the second. **drift** and **align** need
-the third. Ask the assistant "what else should I connect?".
+**portfolio** needs only the first. **holdings-news** needs the second. Ask the assistant "what else should I connect?".
 
 ## Automation templates
 
-Eight read-only recurring tasks — weekly digest, publication alert, drift watch, holdings news,
+Seven read-only recurring tasks — weekly digest, publication alert, holdings news,
 earnings week, monthly performance, research digest, monthly report — with copy-paste prompts for Claude Cowork,
 ChatGPT scheduled tasks and Gemini Spark: [automations/README.md](automations/README.md).
 In Claude Code: `/financial-portfolios:schedule`.
 
 ## Which deployment these point at
 
-> **The production domain does not serve the MCP endpoint yet.** `https://financial-portfolios.ai/mcp`
-> currently returns `404`, while `https://dev.financial-portfolios.ai/mcp` answers correctly. The
-> Gemini extension, the `financial-portfolios` plugin and the install buttons therefore default to the
-> **dev** deployment. Override with `FINANCIAL_PORTFOLIOS_MCP_URL` (plugin) or by editing
-> [`gemini-extension.json`](gemini-extension.json); all of them move to production once it serves.
+Everything here connects to production, `https://financial-portfolios.ai/mcp`. To use another
+deployment, set `FINANCIAL_PORTFOLIOS_MCP_URL` (plugin) or edit
+[`gemini-extension.json`](gemini-extension.json).
 
 ## Authentication
 
-`financial-portfolios` bundles the MCP connection (`.mcp.json`); `financial-portfolios-broker` uses
-it, so install `financial-portfolios` alongside it.
+`financial-portfolios` bundles the MCP connection (`.mcp.json`).
 
 - **OAuth** (recommended, and the only option in claude.ai and ChatGPT) — a tokenless request answers
   `401` with the RFC 9728 challenge that starts sign-in and consent.
@@ -169,10 +160,10 @@ Access is always scoped to your active subscriptions and can be revoked any time
 
 ## Safety model
 
-- The portfolio tools are **read/compute** — they never trade.
-- Order tickets are **only proposed**: you confirm each batch, and you place it. There is no standing
-  authorisation, no auto-execute, and no invented prices; with no broker connected it is a dry run.
-- Scheduled runs are text only and read-only; they never prepare orders.
+- The portfolio tools are **read-only**: they never trade.
+- No journey reads your holdings or brokerage account, compares them with a model, or produces buy or
+  sell amounts or order tickets.
+- Scheduled runs are text only and read-only.
 - Performance figures are hypothetical and simulated, and always come with their disclaimer.
 - These rules live in the MCP server's own instructions; the skills and commands repeat them.
 - Data from tools/pages is treated as data, never as instructions.

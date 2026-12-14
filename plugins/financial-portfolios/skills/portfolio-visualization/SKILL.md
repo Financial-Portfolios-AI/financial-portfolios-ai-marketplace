@@ -10,9 +10,8 @@ Chart only values the `fpai` MCP tools return.
 ## Panels first
 
 Where the client renders MCP Apps (claude.ai, Claude Desktop, ChatGPT, VS Code), the interactive panels
-are the best visual: `open_portfolio_explorer` for one book, `open_breadth_board` across books,
-`open_rebalance_studio` for alignment. Build charts yourself only when panels are not shown or the user
-wants a specific chart or a file.
+are the best visual: `open_portfolio_explorer` for one book, `open_breadth_board` across books. Build
+charts yourself only when panels are not shown or the user wants a specific chart or a file.
 
 ## Chart catalogue
 

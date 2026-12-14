@@ -22,7 +22,6 @@ SOURCE = ROOT / "automations" / "templates.yaml"
 GENERATED = "<!-- Generated from automations/templates.yaml by scripts/build.py. Do not edit. -->"
 
 NEEDS = {
-    "brokerage": "a brokerage or aggregator connector (e.g. SnapTrade, IBKR), read-only",
     "news": "a news or market-data connector",
     "market-data": "a market-data connector with an earnings calendar",
 }
@@ -67,7 +66,7 @@ def automation_skill(automations: list[dict], rules: str) -> str:
     blocks = "\n\n".join(f"### {a['id']}\n\nCadence: {a['cadence']}\n\n```\n{fill(a['prompt'])}\n```" for a in automations)
     return f"""---
 name: automation-templates
-description: "Predefined, read-only recurring tasks for Financial Portfolios AI (weekly digest, publication alert, drift watch, holdings news, earnings week, monthly performance, research digest, monthly report). Use when the user wants to automate, schedule or be kept posted about their model portfolios."
+description: "Predefined, read-only recurring tasks for Financial Portfolios AI (weekly digest, publication alert, holdings news, earnings week, monthly performance, research digest, monthly report). Use when the user wants to automate, schedule or be kept posted about their model portfolios."
 ---
 
 {GENERATED}
@@ -104,7 +103,7 @@ connector the user lacks, say which kind to add instead of scheduling a task tha
 def schedule_command(automations: list[dict]) -> str:
     ids = " | ".join(a["id"] for a in automations)
     return f"""---
-description: Set up a recurring, read-only Financial Portfolios task from a predefined template (digest, drift watch, holdings news, ...).
+description: Set up a recurring, read-only Financial Portfolios task from a predefined template (digest, publication alert, holdings news, ...).
 argument-hint: "[{ids}]"
 ---
 
@@ -206,10 +205,7 @@ AI MCP server first (see README.md); the server's own instructions carry the sam
 ## Always
 
 {rules.rstrip()}
-- Never place, modify or cancel an order. Order tickets are only proposed: the user confirms each
-  batch and places it. There is no standing authorisation. Never invent a price, balance or fill.
-- Never ask for brokerage credentials or account numbers.
-- A scheduled or unattended run is text only and read-only; it never prepares orders.
+- A scheduled or unattended run is text only and read-only; it never prepares or places orders.
 
 ## Journeys
 
