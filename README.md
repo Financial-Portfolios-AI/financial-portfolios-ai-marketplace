@@ -9,10 +9,6 @@ research — all scoped to your subscription.
 > (delayed / simulated). It is **not investment advice**. Everything is read-only: nothing here reads
 > your holdings, prepares orders or places a trade.
 
-> **Preview.** Everything below points at the **dev** deployment,
-> `https://dev.financial-portfolios.ai/mcp`, because `https://financial-portfolios.ai/mcp` returns
-> `404` today. See [Which deployment these point at](#which-deployment-these-point-at).
-
 ## Pick your assistant
 
 | Assistant | What to install | Journeys by name |
@@ -54,7 +50,7 @@ commands answer in text.
 ### claude.ai and Claude Desktop
 
 1. Add the connector: Settings → Connectors → Add custom connector, URL
-   `https://dev.financial-portfolios.ai/mcp`. Sign-in is OAuth, so there is no key to paste.
+   `https://financial-portfolios.ai/mcp`. Sign-in is OAuth, so there is no key to paste.
 2. Add the skills: Settings → Capabilities → Skills → Upload skill, one zip from [`dist/`](dist)
    at a time.
 
@@ -65,9 +61,9 @@ render here.
 
 ### ChatGPT
 
-Add `https://dev.financial-portfolios.ai/mcp` as a custom connector (developer mode) and sign in
+Add `https://financial-portfolios.ai/mcp` as a custom connector (developer mode) and sign in
 with OAuth. Ask for a journey in words ("show the balanced portfolio", "what changed this month").
-A ChatGPT package of the skills will follow once production serves `/mcp`.
+A ChatGPT package of the skills will follow.
 
 ### Gemini CLI
 
@@ -92,9 +88,9 @@ JSON. [`GEMINI.md`](GEMINI.md) is loaded as the extension's context.
 
 ### Cursor and VS Code
 
-[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=fpai&config=eyJ1cmwiOiJodHRwczovL2Rldi5maW5hbmNpYWwtcG9ydGZvbGlvcy5haS9tY3AifQ%3D%3D)
-[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_MCP_server-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fpai&config=%7B%22name%22%3A%22financial-portfolios-ai%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//dev.financial-portfolios.ai/mcp%22%7D)
-[![Add to VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Add_MCP_server-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fpai&config=%7B%22name%22%3A%22financial-portfolios-ai%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//dev.financial-portfolios.ai/mcp%22%7D&quality=insiders)
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=fpai&config=eyJ1cmwiOiJodHRwczovL2ZpbmFuY2lhbC1wb3J0Zm9saW9zLmFpL21jcCJ9)
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_MCP_server-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fpai&config=%7B%22name%22%3A%22financial-portfolios-ai%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//financial-portfolios.ai/mcp%22%7D)
+[![Add to VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Add_MCP_server-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fpai&config=%7B%22name%22%3A%22financial-portfolios-ai%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//financial-portfolios.ai/mcp%22%7D&quality=insiders)
 
 These add the connector; the journeys are available as the server's MCP prompts.
 
@@ -103,7 +99,7 @@ These add the connector; the journeys are available as the server's MCP prompts.
 Windsurf, Zed, LM Studio, Codex and anything else that speaks MCP: add the server URL by hand.
 
 ```
-https://dev.financial-portfolios.ai/mcp
+https://financial-portfolios.ai/mcp
 ```
 
 Command-line clients that cannot run the OAuth sign-in send a personal token in an `X-API-Key`
@@ -147,11 +143,9 @@ In Claude Code: `/financial-portfolios:schedule`.
 
 ## Which deployment these point at
 
-> **The production domain does not serve the MCP endpoint yet.** `https://financial-portfolios.ai/mcp`
-> currently returns `404`, while `https://dev.financial-portfolios.ai/mcp` answers correctly. The
-> Gemini extension, the `financial-portfolios` plugin and the install buttons therefore default to the
-> **dev** deployment. Override with `FINANCIAL_PORTFOLIOS_MCP_URL` (plugin) or by editing
-> [`gemini-extension.json`](gemini-extension.json); all of them move to production once it serves.
+Everything here connects to production, `https://financial-portfolios.ai/mcp`. To use another
+deployment, set `FINANCIAL_PORTFOLIOS_MCP_URL` (plugin) or edit
+[`gemini-extension.json`](gemini-extension.json).
 
 ## Authentication
 
