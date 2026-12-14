@@ -37,19 +37,6 @@ reply "No new publications."
 
 Gemini Spark / Muse: start the prompt with "Every weekday at 07:00, ".
 
-## Drift watch
-
-**Cadence:** Every Friday at 16:30 · **Needs:** Financial Portfolios AI + a brokerage or aggregator connector (e.g. SnapTrade, IBKR), read-only
-
-```
-Read my positions from my brokerage connector (read-only) and compare them with the Financial
-Portfolios AI model portfolio [your portfolio, e.g. AQA_BALANCED]. Report only holdings whose weight differs from the
-model by more than 2 percentage points, plus names held in only one of the two. Do not prepare
-or place any orders. If nothing exceeds the threshold, reply with one sentence.
-```
-
-Gemini Spark / Muse: start the prompt with "Every Friday at 16:30, ".
-
 ## Holdings news
 
 **Cadence:** Every weekday at 07:30 · **Needs:** Financial Portfolios AI + a news or market-data connector

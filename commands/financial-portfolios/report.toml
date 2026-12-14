@@ -38,5 +38,7 @@ Always:
   recalculation, you may work it out from the `get_portfolio_history` weights, held forward between
   snapshots, but label it as the user's own hypothetical calculation from their data - never the
   publisher's figure - and say it may differ from the website.
-- Attribute anything taken from another connector (news, prices, positions) to that connector.
+- Attribute anything taken from another connector (news, prices) to that connector.
+- Never ask for, read or compare the user's own holdings or brokerage account, and never work out
+  buy or sell amounts, order tickets or orders.
 '''

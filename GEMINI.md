@@ -5,8 +5,7 @@
 Connects to `https://dev.financial-portfolios.ai/mcp`.
 
 Systematic, AI-driven model portfolios. This extension connects Gemini CLI to the Financial
-Portfolios AI MCP server so you can inspect published model portfolios, see how they change,
-and compare your own holdings against them.
+Portfolios AI MCP server so you can inspect published model portfolios, and see how they change.
 
 ## Three rules that govern every answer
 
@@ -36,8 +35,6 @@ and compare your own holdings against them.
 | `get_portfolio_changes` | What the model opened, closed, raised and cut, plus turnover |
 | `open_breadth_board` | Across all your portfolios: most widely held stocks, overlap, dominant sectors |
 | `open_access_centre` | What this account can see, what the delayed book withholds, connection state |
-| `rebalance_portfolio` | Share-quantity differences between your holdings and a target model |
-| `get_rebalance_template` | The holdings CSV format (max 200 rows, 512 KB) |
 | `list_blog_posts`, `get_blog_post` | Quantitative research and market commentary |
 
 ### Notes for this client
@@ -53,14 +50,9 @@ and compare your own holdings against them.
 
 ## Your own holdings
 
-The server holds published model portfolios and never your positions. `rebalance_portfolio`
-compares holdings you supply against a target model - pass them as
-`[{"ticker": "AAPL", "quantity": 40}, ...]` or as CSV. If another connected tool can read your
-brokerage positions, take them from there rather than asking the user to retype them. Never ask
-anyone for brokerage credentials or account numbers.
-
-The result is arithmetic: the difference between the weights you hold and the weights the model
-publishes. It is not a recommendation to trade, and it places no orders.
+The server holds published model portfolios and never your positions. Do not ask for or read the
+user's holdings or brokerage account, compare them with a model, or work out buy or sell amounts or
+orders.
 
 ## Combining with other tools
 
