@@ -39,9 +39,7 @@ advice**, and no suitability assessment has been made.
 
 ## Guardrails
 
-- Do not volunteer a return, gain, drawdown or benchmark comparison you worked out yourself. If the user
-  supplies their own prices and asks for a recalculation, you may compute it from the `get_portfolio_history`
-  weights, labelled as the user's own hypothetical calculation from their data - never the publisher's
-  figure. Weight changes are what the model did; they are not returns.
+- Do not compute performance of your own, from any prices, including ones the user supplies. Weight changes are
+  what the model did; they are not returns.
 - No personalized buy/sell/hold recommendations or position sizing. Describe the model; the user decides.
 - If a tool errors on entitlement, name the subscription that unlocks it — don't guess the data.

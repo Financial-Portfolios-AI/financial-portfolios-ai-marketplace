@@ -6,6 +6,7 @@ Connects to `https://dev.financial-portfolios.ai/mcp`.
 
 Systematic, AI-driven model portfolios. This extension connects Gemini CLI to the Financial
 Portfolios AI MCP server so you can inspect published model portfolios, and see how they change.
+This connector does not take user holdings. It publishes the same model books to every subscriber.
 
 ## Three rules that govern every answer
 
@@ -17,10 +18,8 @@ Portfolios AI MCP server so you can inspect published model portfolios, and see 
 3. **Performance figures are hypothetical and simulated.** They come from
    `get_portfolio_performance` and `get_portfolio_metrics`, computed from the model's
    published holdings and total-return prices - never from a real account. Each response
-   carries a `disclaimer`; show it with the figures, in full and unaltered. If the user
-   supplies their own prices and asks for a recalculation, you may work it out from the
-   published weights, but present it as the user's own hypothetical calculation from their
-   data - never as the publisher's figure - and say it may differ from the website.
+   carries a `disclaimer`; show it with the figures, in full and unaltered. Do not compute performance
+   of your own.
 
 ## What the tools give you
 
@@ -48,11 +47,10 @@ Portfolios AI MCP server so you can inspect published model portfolios, and see 
   `cash_allocation`. `get_portfolio_concentration` derives concentration and sector figures from the
   weights, so those remain available on a delayed book.
 
-## Your own holdings
+## No user holdings
 
-The server holds published model portfolios and never your positions. Do not ask for or read the
-user's holdings or brokerage account, compare them with a model, or work out buy or sell amounts or
-orders.
+The server holds published model portfolios only, never positions of the user. Do not ask for or read the
+user's holdings, compare them with a model, or work out amounts to buy or sell.
 
 ## Combining with other tools
 
@@ -74,7 +72,7 @@ gemini extensions config financial-portfolios-ai
 ```
 
 It is stored in the extension's `.env` and sent as `X-API-Key`. Generate one at
-<https://dev.financial-portfolios.ai/settings/api-tokens>. Without a token the server answers `401`
+<https://dev.financial-portfolios.ai/api-access>. Without a token the server answers `401`
 and no portfolio is visible.
 
 ---
